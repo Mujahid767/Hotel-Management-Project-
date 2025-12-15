@@ -1,5 +1,10 @@
 <?php
+require('inc/essentials.php');
 require('inc/dbconfig.php');
+session_start();
+if ((isset($_SESSION['adminLogin']) && $_SESSION['adminLogin'] == true)) {
+redirect('dashboard.php');
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,10 +42,29 @@ require('inc/dbconfig.php');
             
             
         </form>
-
         
         
     </div>
+
+    <?php
+    if(isset($_POST['login'])){
+        $frm_data=filteration($_POST);
+        $query = "SELECT * FROM `admin_cred` WHERE `admin_name`=? AND `admin_pass`=?";
+        $values=[$frm_data['admin_name'],$frm_data['admin_pass']];
+        $datatypes="ss";
+        $res=select($query,$values,$datatypes);
+        if($res->num_rows==1){
+            $row=mysqli_fetch_assoc($res);//fetch the result row as an associative array
+            $_SESSION['adminLogin']=true;   
+            $_SESSION['adminId']=$row['sr_no'];
+            redirect('dashboard.php');
+        }
+        else{
+            alert('error','Login Failed - Invalid Credentials!');
+        }
+        
+    }
+    ?>
     <?php require('inc/scripts.php');?>
 </body>
 </html>
