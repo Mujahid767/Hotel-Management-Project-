@@ -48,6 +48,22 @@
     right: 25px;
 }
 
+#dashboard-menu{
+    position:fixed;
+    height:100%;
+}
+@media screen and (max-width:991px){
+    #dashboard-menu{
+        width:100%;
+        height:auto;
+    }
+    #main-content{
+        margin-top:60ox !important;
+    }
+}
+
+
+
         /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
